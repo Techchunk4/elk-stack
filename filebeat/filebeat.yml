@@ -1,0 +1,15 @@
+filebeat.inputs:
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/syslog
+      - /var/log/auth.log
+
+  - type: container
+    paths:
+      - '/var/lib/docker/containers/*/*.log'
+
+output.logstash:
+  hosts: ["logstash:5044"]
+
+logging.level: info
